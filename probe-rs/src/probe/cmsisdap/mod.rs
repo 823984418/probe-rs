@@ -130,7 +130,7 @@ impl std::fmt::Debug for CmsisDap {
 }
 
 impl CmsisDap {
-    fn new_from_device(mut device: CmsisDapDevice) -> Result<Self, DebugProbeError> {
+    pub fn new_from_device(mut device: CmsisDapDevice) -> Result<Self, DebugProbeError> {
         // Discard anything left in buffer, as otherwise
         // we'll get out of sync between requests and responses.
         device.drain();
