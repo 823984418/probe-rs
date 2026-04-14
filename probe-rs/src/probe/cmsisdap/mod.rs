@@ -900,12 +900,7 @@ impl CmsisDap {
 impl DebugProbe for CmsisDap {
     fn get_name(&self) -> &str {
         match &self.device {
-            CmsisDapDevice::V2 { handle, .. } => format!(
-                "CMSIS-DAP V2 IF: {} DESC: {:?}",
-                handle.interface_number(),
-                handle.descriptor()
-            )
-            .leak(),
+            CmsisDapDevice::V2 { handle, .. } => "CMSIS-DAP V2",
 
             #[cfg(feature = "cmsisdap_v1")]
             _ => "CMSIS-DAP V1",

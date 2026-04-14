@@ -294,7 +294,7 @@ pub fn open_v2_device(
                         device_info.device_version(),
                     )?;
                     return Ok(Some(CmsisDapDevice::V2 {
-                        handle,
+                        handle: Box::new(handle),
                         out_ep: eps[0].address(),
                         in_ep: eps[1].address(),
                         swo_ep,

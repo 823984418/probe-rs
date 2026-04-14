@@ -171,7 +171,7 @@ pub enum CmsisDapDevice {
     /// Stores an usb device handle, out/in EP addresses, maximum DAP packet size,
     /// and an optional SWO streaming EP address and SWO maximum packet size.
     V2 {
-        handle: nusb::Interface,
+        handle: Box<dyn InterfaceExt + Send>,
         out_ep: u8,
         in_ep: u8,
         max_packet_size: usize,
