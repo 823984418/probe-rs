@@ -1,6 +1,6 @@
 //! CMSIS-DAP probe implementation.
-mod commands;
-mod tools;
+pub mod commands;
+pub mod tools;
 
 use crate::{
     CoreStatus,
